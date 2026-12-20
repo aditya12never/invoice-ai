@@ -1,0 +1,77 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Invoice {
+  id                String   @id @default(cuid())
+
+  supplierName      String?
+invoiceNumber     String?
+  invoiceDate       DateTime?
+  dueDate           DateTime?
+
+  currency          String?
+  currencyInferred  Boolean  @default(false)
+
+  subtotal          Decimal? @db.Decimal(14, 2)
+  tax               Decimal? @db.Decimal(14, 2)
+  total             Decimal? @db.Decimal(14, 2)
+
+  paymentStatus     String?
+  validationStatus  String   @default("REVIEW")
+  extractionNotes   String?
+
+  // Uploaded file metadata; file contents are stored separately.
+  originalFileName  String?
+  mimeType          String?
+  fileSize          Int?
+  storageKey        String?
+
+  lineItems         InvoiceLineItem[]
+  validationIssues  ValidationIssue[]
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([supplierName])
+  @@index([invoiceNumber])
+  @@index([createdAt])
+}
+
+model InvoiceLineItem {
+  id          String   @id @default(cuid())
+
+  invoiceId   String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  description String
+  quantity    Decimal? @db.Decimal(14, 3)
+  unitPrice   Decimal? @db.Decimal(14, 2)
+  amount      Decimal? @db.Decimal(14, 2)
+
+  createdAt   DateTime @default(now())
+
+  @@index([invoiceId])
+}
+
+model ValidationIssue {
+  id          String   @id @default(cuid())
+
+  invoiceId   String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  issueType   String
+  severity    String
+  field       String?
+  message     String
+
+  createdAt   DateTime @default(now())
+
+  @@index([invoiceId])
+}

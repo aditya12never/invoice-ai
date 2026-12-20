@@ -1,0 +1,24 @@
+{
+  "maven.terminal.customEnv": [
+    {
+      "environmentVariable": "DATABASE_URL",
+      "value": "postgresql://neondb_owner:npg_Gw01HDkUdRgi@ep-delicate-moon-bojxod6t-pooler.c-11.us-east-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require"
+    },
+    {
+      "environmentVariable": "DATABASE_URL_UNPOOLED",
+      "value": "postgresql://neondb_owner:npg_Gw01HDkUdRgi@ep-delicate-moon-bojxod6t.c-11.us-east-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require"
+    },
+    {
+      "environmentVariable": "NEON_BRANCH",
+      "value": "dev"
+    },
+    {
+      "environmentVariable": "NEON_BRANCH_ID",
+      "value": "br-summer-truth-boym1s0n"
+    },
+    {
+      "environmentVariable": "NEON_FUNCTION_HOST_SUFFIX",
+      "value": ".compute.c-11.us-east-2.aws.neon.tech"
+    }
+  ]
+}
